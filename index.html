@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paweł Brenk | Graphic Designer · Video Creator · Motion Designer</title>
-<meta name="description" content="Portfolio Pawła Brenka: branding streetwearowy, motion design, wideo, fotografia i ujęcia z drona.">
+<meta name="description" content="Portfolio Pawła Brenka: branding streetwearowy, motion design, wideo, DTP, fotografia i ujęcia z drona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@
     position: fixed; inset: 0; z-index: 260; display: flex; align-items: center; justify-content: center; padding: 1rem;
     background: rgba(6,6,9,0); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0);
     visibility: hidden; pointer-events: none;
-    transition: background .5s var(--ease), backdrop-filter .5s var(--ease), -webkit-backdrop-filter: .5s var(--ease), visibility 0s .5s;
+    transition: background .5s var(--ease), backdrop-filter .5s var(--ease), -webkit-backdrop-filter .5s var(--ease), visibility 0s .5s;
   }
   .vmodal.open {
     background: rgba(6,6,9,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
@@ -228,7 +228,11 @@
   video:fullscreen { object-fit: contain; background: #000; }
   video:-webkit-full-screen { object-fit: contain; background: #000; }
 
-  /* ---------- Galeria (Kategoria 3) ---------- */
+  /* ---------- DTP / Skład publikacji (Kategoria 3) ---------- */
+  .dtp-card { display: block; aspect-ratio: 21 / 9; }
+  .dtp-card img { position: absolute; inset: 0; height: 100%; }
+
+  /* ---------- Galeria (Kategoria 4) ---------- */
   .gallery-bar {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem;
     margin-bottom: 1.5rem; padding: .9rem 1.3rem; border-radius: 999px;
@@ -282,7 +286,7 @@
   .lb-prev { left: 1.1rem; top: 50%; margin-top: -26px; }
   .lb-next { right: 1.1rem; top: 50%; margin-top: -26px; }
 
-  /* ---------- Lightbox / galeria: Branding & Streetwear ---------- */
+  /* ---------- Lightbox / galeria: Branding & Streetwear + DTP ---------- */
   .card[data-caption] { cursor: zoom-in; }
   .card[data-caption]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -372,6 +376,7 @@
     .playhead { display: none; }
     .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .reel.wide { grid-column: 1 / -1; }
+    .dtp-card { aspect-ratio: 4 / 3; }
   }
   @media (max-width: 560px) {
     .hud nav { gap: .9rem; }
@@ -443,7 +448,7 @@
     <div class="category">
       <div class="category-head reveal">
         <h3><span class="n">KATEGORIA 01</span>Branding &amp; Streetwear<em>2WEAK 2LIFT</em></h3>
-        <p>2WEAK 2LIFT to autorski koncept marki dla ludzi ze świata trójboju i ciężkich treningów. Od początku zależało mi na utrzymaniu jej w ciężkim, wyrazistym klimacie grunge. Odpowiadałem tu za całość wizualną: wymyślałem motywy, łączyłem surowe ilustracje z mocną typografią i przygotowywałem gotowe projekty pod druk DTF oraz social media.</p>
+        <p>2WEAK 2LIFT to autorski koncept marki dla ludzi ze świata trójboju i ciężkich treningów. Od początku zależało mi na utrzymaniu jej w ciężkim, wyrazistym klimacie grunge. Odpowiadałem tu za całość wizualną: wymyślałem motywy, łączyłem surowe ilustracje z mocną typografią i przygotowywałem gotowe projekty pod druk DTF oraz social media. Odpowiadam też za cały proces produkcji odzieży: od przygotowania plików pod DTF po własnoręczne wgrzewanie nadruków.</p>
       </div>
 
       <div class="bento">
@@ -473,7 +478,7 @@
               <div class="meta"><code>02</code></div>
             </article>
             <article class="card mini tilt reveal" data-caption="Mockup tank top'ów z nadrukiem z kolekcji 2WEAK 2LIFT." tabindex="0" role="button">
-              <img src="mockup2.jpeg" alt="" loading="lazy">
+              <img src="mockup2.jpeg" alt="Mockup kolekcji, ujęcie 2" loading="lazy">
               <div class="meta"><code>03</code></div>
             </article>
             <article class="card mini tilt reveal" data-caption="Mockup kolekcji na instagram" tabindex="0" role="button">
@@ -524,7 +529,7 @@
               <source src="mevo.mp4" type="video/mp4">
               Twoja przeglądarka nie obsługuje odtwarzacza wideo.
             </video>
-            <button class="playbtn" type="button" aria-label="Odtwórz wideo: Ujęcia z powietrza"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9V3z"/></svg></span></button>
+            <button class="playbtn" type="button" aria-label="Odtwórz wideo: Mevo w Gminie Tczew"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9V3z"/></svg></span></button>
           </div>
           <div class="reel-body"><h4>Mevo w Gminie Tczew</h4><p>Animacja statystyk podsumowująca dwa miesiące działania systemu Mevo</p></div>
         </article>
@@ -537,21 +542,37 @@
               <source src="splubi.mp4" type="video/mp4">
               Twoja przeglądarka nie obsługuje odtwarzacza wideo.
             </video>
-            <button class="playbtn" type="button" aria-label="Odtwórz wideo: Rowery Mevo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9V3z"/></svg></span></button>
+            <button class="playbtn" type="button" aria-label="Odtwórz wideo: Rolka o nowej inwestycji"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9V3z"/></svg></span></button>
           </div>
           <div class="reel-body"><h4>Rolka o nowej inwestycji</h4><p>Rolka dotycząca rozbudowy szkoły podstawowej stworzona na podstawie wizualizacji.</p></div>
         </article>
       </div>
     </div>
 
-    <!-- Kategoria 3 -->
+    <!-- Kategoria 3: DTP / Skład publikacji -->
+    <div class="category" id="dtp">
+      <div class="category-head reveal">
+        <h3><span class="n">KATEGORIA 03</span>DTP / Skład Publikacji<em></em></h3>
+        <p>Składałem do druku ponad 200-stronicowy raport oraz magazyn informacyjny. Od przygotowania siatki i typografii po pliki gotowe dla drukarni.</p>
+      </div>
+
+      <!-- Podmień src na własny mockup, np. dtp-mockup.jpg (zalecane proporcje ok. 21:9 lub 16:9) -->
+      <div class="dtp-wrap">
+        <article class="card dtp-card tilt reveal" data-caption="Skład ponad 200-stronicowego raportu oraz magazynu informacyjnego przygotowanych do druku." tabindex="0" role="button">
+          <img src="https://placehold.co/1600x686/1a1a22/f3f3f5?text=Mockup+publikacji" alt="Mockup składu publikacji: raport i magazyn informacyjny" loading="lazy">
+          <div class="meta"><div><h4>Raport 200+ stron i magazyn informacyjny</h4><p>Skład publikacji do druku</p></div><code>DTP</code></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Kategoria 4 -->
     <div class="category" id="galeria">
       <div class="category-head reveal">
-        <h3><span class="n">KATEGORIA 03</span>Galeria Fotografii<em>Moje kadry</em></h3>
+        <h3><span class="n">KATEGORIA 04</span>Galeria Fotografii<em>Moje kadry</em></h3>
         <p>Zdjęcia robię głównie dla własnej satysfakcji i traktuję to jako odskocznię od codziennej pracy. To zbiór moich ulubionych kadrów z podróży.</p>
       </div>
 
-      <div class="gallery-bar reveal"><span><b>●</b> Galeria / 08 kadrów</span><span>Kliknij, aby powiększyć</span></div>
+      <div class="gallery-bar reveal"><span><b>●</b> Galeria / 09 kadrów</span><span>Kliknij, aby powiększyć</span></div>
 
       <div class="gallery" id="gallery">
         <button class="shot reveal" data-full="DSC02272.jpg" data-title="" data-tag="">
@@ -586,9 +607,9 @@
           <div class="ph"><img src="DSC00874.jpg" alt="" loading="lazy"></div>
           <div class="cap"><h4></h4><span>08</span></div>
         </button>
-	<button class="shot reveal" data-full="IMG_8978.jpg" data-title="" data-tag="">
+        <button class="shot reveal" data-full="IMG_8978.jpg" data-title="" data-tag="">
           <div class="ph"><img src="IMG_8978.jpg" alt="" loading="lazy"></div>
-          <div class="cap"><h4></h4><span>08</span></div>
+          <div class="cap"><h4></h4><span>09</span></div>
         </button>
       </div>
     </div>
@@ -654,7 +675,7 @@
   <div class="vframe wide" id="vframe"></div>
 </div>
 
-<!-- Lightbox / galeria: Branding & Streetwear -->
+<!-- Lightbox / galeria: Branding & Streetwear + DTP -->
 <div class="zoom single" id="zoom" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Podgląd projektu">
   <button class="zoom-btn zoom-close" id="zoomClose" aria-label="Zamknij">✕</button>
   <button class="zoom-btn zoom-nav zoom-prev" id="zoomPrev" aria-label="Poprzednie zdjęcie">←</button>
@@ -818,7 +839,7 @@
     }, { threshold: 0.2 }).observe(card);
   })();
 
-  // Lightbox + galeria: Branding & Streetwear
+  // Lightbox + galeria: Branding & Streetwear + DTP
   (() => {
     const zoom = document.getElementById('zoom'), zImg = document.getElementById('zoomImg'),
           zCap = document.getElementById('zoomCap'), zCount = document.getElementById('zoomCount'),

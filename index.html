@@ -156,6 +156,9 @@
   .card.mini .meta { padding: 1.6rem .8rem .7rem; justify-content: flex-end; }
   .card.mini .meta code { font-size: .62rem; padding: .25rem .55rem; }
 
+  /* Rząd 4 kwadratów: koszulki na sylwetce (pod siatką bento) */
+  .shirts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 1.25rem; perspective: 1200px; }
+
   /* ---------- Rolki wideo (Kategoria 2): 9:16 + 9:16 + 16:9 ---------- */
   .reels {
     display: grid;
@@ -228,9 +231,56 @@
   video:fullscreen { object-fit: contain; background: #000; }
   video:-webkit-full-screen { object-fit: contain; background: #000; }
 
-  /* ---------- DTP / Skład publikacji (Kategoria 3) ---------- */
-  .dtp-card { display: block; aspect-ratio: 21 / 9; }
-  .dtp-card img { position: absolute; inset: 0; height: 100%; }
+  /* ---------- Skład DTP / Raporty (Kategoria 3): karuzela ---------- */
+  .carousel {
+    position: relative; overflow: hidden; border-radius: 24px; border: 1px solid var(--border);
+    background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.4);
+    transition: border-color .5s, box-shadow .6s;
+  }
+  .carousel:hover { border-color: rgba(255,255,255,.3); box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 50px rgba(255,59,47,.15); }
+  .car-track { display: flex; transition: transform .8s var(--ease); will-change: transform; }
+  .car-slide { position: relative; flex: 0 0 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+  .car-slide img { height: 100%; object-fit: cover; filter: brightness(.78); transition: transform .9s var(--ease), filter .9s var(--ease); }
+  .carousel:hover .car-slide img { transform: scale(1.03); filter: brightness(1.05); }
+  .car-meta {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.4rem 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,.8), transparent);
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; pointer-events: none;
+  }
+  .car-meta h4 { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+  .car-meta p { font-size: .85rem; color: var(--muted); }
+  .car-meta code { font-family: var(--mono); font-size: .7rem; letter-spacing: .15em; padding: .35rem .7rem; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--border); backdrop-filter: blur(10px); white-space: nowrap; }
+  .car-btn {
+    position: absolute; top: 50%; margin-top: -26px; z-index: 4; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;
+    background: var(--glass-2); border: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: transform .35s var(--ease), background .35s;
+  }
+  .car-btn:hover { background: rgba(255,255,255,.2); transform: scale(1.08); }
+  .car-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .car-prev { left: 1.1rem; }
+  .car-next { right: 1.1rem; }
+  .car-dots { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 4; display: flex; gap: .5rem; }
+  .car-dots button { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.4); transition: width .4s var(--ease), background .4s; }
+  .car-dots button.on { width: 26px; background: var(--accent); }
+  .car-dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .tools { margin-top: 2rem; }
+  .tools h5 { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.1rem; }
+
+  /* ---------- Plakietki ---------- */
+  .stack-group + .stack-group { margin-top: 3.4rem; }
+  .stack-group h3 { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .pill {
+    padding: .8rem 1.5rem; border-radius: 999px; font-weight: 500; font-size: .95rem;
+    background: var(--glass); border: 1px solid var(--border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    transition: transform .35s var(--ease), background .35s, box-shadow .35s, border-color .35s;
+  }
+  .pill:hover { transform: translateY(-4px) rotate(-1.5deg); background: var(--glass-2); border-color: rgba(255,255,255,.35); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+  .pill.ai { border-color: rgba(47,91,255,.55); }
+  .pill.ai::before { content: "✦ "; color: var(--accent2); }
 
   /* ---------- Galeria (Kategoria 4) ---------- */
   .gallery-bar {
@@ -286,7 +336,7 @@
   .lb-prev { left: 1.1rem; top: 50%; margin-top: -26px; }
   .lb-next { right: 1.1rem; top: 50%; margin-top: -26px; }
 
-  /* ---------- Lightbox / galeria: Branding & Streetwear + DTP ---------- */
+  /* ---------- Lightbox / galeria: Branding & Streetwear ---------- */
   .card[data-caption] { cursor: zoom-in; }
   .card[data-caption]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -338,20 +388,6 @@
   .zoom-progress.run { opacity: 1; animation: zprog var(--ap, 8000ms) linear forwards; }
   @keyframes zprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  /* ---------- Plakietki ---------- */
-  .stack-group + .stack-group { margin-top: 3.4rem; }
-  .stack-group h3 { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4rem; }
-  .pills { display: flex; flex-wrap: wrap; gap: .8rem; }
-  .pill {
-    padding: .8rem 1.5rem; border-radius: 999px; font-weight: 500; font-size: .95rem;
-    background: var(--glass); border: 1px solid var(--border);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    transition: transform .35s var(--ease), background .35s, box-shadow .35s, border-color .35s;
-  }
-  .pill:hover { transform: translateY(-4px) rotate(-1.5deg); background: var(--glass-2); border-color: rgba(255,255,255,.35); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
-  .pill.ai { border-color: rgba(47,91,255,.55); }
-  .pill.ai::before { content: "✦ "; color: var(--accent2); }
-
   /* ---------- Stopka ---------- */
   footer { padding: clamp(4rem, 9vw, 7rem) 0 2.5rem; }
   .footer-panel {
@@ -373,10 +409,11 @@
     .bento > .card:nth-child(1) { grid-column: auto; grid-row: auto; height: 320px; }
     .bento-side { grid-column: auto; grid-row: auto; grid-template-rows: auto 300px; }
     .mini-grid { gap: .75rem; }
+    .shirts { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
     .playhead { display: none; }
     .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .reel.wide { grid-column: 1 / -1; }
-    .dtp-card { aspect-ratio: 4 / 3; }
+    .car-slide { aspect-ratio: 4 / 3; }
   }
   @media (max-width: 560px) {
     .hud nav { gap: .9rem; }
@@ -394,6 +431,8 @@
     .zoom-close { top: .7rem; right: .7rem; }
     .vclose { top: .7rem; right: .7rem; width: 44px; height: 44px; }
     .playbtn span { width: 64px; height: 64px; }
+    .car-btn { width: 44px; height: 44px; margin-top: -22px; font-size: 1.1rem; }
+    .car-prev { left: .5rem; } .car-next { right: .5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -405,6 +444,7 @@
     .zoom, .zoom img, .zoom figcaption, .zoom-btn { transition: none; }
     .zoom-progress { display: none; }
     .vmodal, .vframe, .playbtn span, .vclose { transition: none; }
+    .car-track, .car-slide img, .car-btn, .car-dots button, .carousel { transition: none; }
   }
 </style>
 </head>
@@ -493,6 +533,26 @@
           </article>
         </div>
       </div>
+
+      <!-- Nowy rząd: 4 kwadraty, koszulki na sylwetce. Podmień src (np. koszulka1.jpg) i data-caption na własne. -->
+      <div class="shirts">
+        <article class="card mini tilt reveal" data-caption="Koszulka z kolekcji 2WEAK 2LIFT na sylwetce, ujęcie 1." tabindex="0" role="button">
+          <img src="https://placehold.co/600x600/1a1a22/f3f3f5?text=Koszulka+1" alt="Koszulka na sylwetce, ujęcie 1" loading="lazy">
+          <div class="meta"><code>06</code></div>
+        </article>
+        <article class="card mini tilt reveal" data-caption="Koszulka z kolekcji 2WEAK 2LIFT na sylwetce, ujęcie 2." tabindex="0" role="button">
+          <img src="https://placehold.co/600x600/2a1018/f3f3f5?text=Koszulka+2" alt="Koszulka na sylwetce, ujęcie 2" loading="lazy">
+          <div class="meta"><code>07</code></div>
+        </article>
+        <article class="card mini tilt reveal" data-caption="Koszulka z kolekcji 2WEAK 2LIFT na sylwetce, ujęcie 3." tabindex="0" role="button">
+          <img src="https://placehold.co/600x600/141a2e/f3f3f5?text=Koszulka+3" alt="Koszulka na sylwetce, ujęcie 3" loading="lazy">
+          <div class="meta"><code>08</code></div>
+        </article>
+        <article class="card mini tilt reveal" data-caption="Koszulka z kolekcji 2WEAK 2LIFT na sylwetce, ujęcie 4." tabindex="0" role="button">
+          <img src="https://placehold.co/600x600/22141a/f3f3f5?text=Koszulka+4" alt="Koszulka na sylwetce, ujęcie 4" loading="lazy">
+          <div class="meta"><code>09</code></div>
+        </article>
+      </div>
     </div>
 
     <!-- Kategoria 2 -->
@@ -549,19 +609,45 @@
       </div>
     </div>
 
-    <!-- Kategoria 3: DTP / Skład publikacji -->
+    <!-- Kategoria 3: Skład DTP / Raporty -->
     <div class="category" id="dtp">
       <div class="category-head reveal">
-        <h3><span class="n">KATEGORIA 03</span>DTP / Skład Publikacji<em></em></h3>
-        <p>Składałem do druku ponad 200-stronicowy raport oraz magazyn informacyjny. Od przygotowania siatki i typografii po pliki gotowe dla drukarni.</p>
+        <h3><span class="n">KATEGORIA 03</span>Skład DTP / Raporty<em></em></h3>
+        <p>Zaprojektowałem i złożyłem do druku ponad 160-stronicowy Raport o stanie Gminy Tczew za rok 2025. Moim głównym celem było przełamanie schematu nudnej, urzędowej ściany tekstu znanej z plików Word. Zbudowałem nowoczesny, czytelny system typograficzny, który uporządkował ogromną ilość surowych danych, dokumentów finansowych i tabel w przejrzystą, zorganizowaną formę wizualną. Pełny proces przygotowania do druku (DTP).</p>
       </div>
 
-      <!-- Podmień src na własny mockup, np. dtp-mockup.jpg (zalecane proporcje ok. 21:9 lub 16:9) -->
-      <div class="dtp-wrap">
-        <article class="card dtp-card tilt reveal" data-caption="Skład ponad 200-stronicowego raportu oraz magazynu informacyjnego przygotowanych do druku." tabindex="0" role="button">
-          <img src="https://placehold.co/1600x686/1a1a22/f3f3f5?text=Mockup+publikacji" alt="Mockup składu publikacji: raport i magazyn informacyjny" loading="lazy">
-          <div class="meta"><div><h4>Raport 200+ stron i magazyn informacyjny</h4><p>Skład publikacji do druku</p></div><code>DTP</code></div>
-        </article>
+      <!-- Karuzela: podmień src na własne pliki (np. raport1.jpg). Slajdów może być dowolnie dużo. -->
+      <div class="carousel reveal" id="carousel" role="region" aria-roledescription="karuzela" aria-label="Raport o stanie Gminy Tczew">
+        <div class="car-track">
+          <figure class="car-slide">
+            <img src="https://placehold.co/1600x900/1a1a22/f3f3f5?text=Raport+-+okladka" alt="Raport o stanie Gminy Tczew, okładka" loading="lazy">
+            <figcaption class="car-meta"><div><h4>Raport o stanie Gminy Tczew 2025</h4><p>Okładka</p></div><code>01</code></figcaption>
+          </figure>
+          <figure class="car-slide">
+            <img src="https://placehold.co/1600x900/2a1018/f3f3f5?text=Raport+-+rozkladowka" alt="Raport o stanie Gminy Tczew, rozkładówka" loading="lazy">
+            <figcaption class="car-meta"><div><h4>Raport o stanie Gminy Tczew 2025</h4><p>Rozkładówka z tekstem i infografiką</p></div><code>02</code></figcaption>
+          </figure>
+          <figure class="car-slide">
+            <img src="https://placehold.co/1600x900/141a2e/f3f3f5?text=Raport+-+dane+i+tabele" alt="Raport o stanie Gminy Tczew, dane i tabele" loading="lazy">
+            <figcaption class="car-meta"><div><h4>Raport o stanie Gminy Tczew 2025</h4><p>Dane finansowe i tabele</p></div><code>03</code></figcaption>
+          </figure>
+          <figure class="car-slide">
+            <img src="https://placehold.co/1600x900/22141a/f3f3f5?text=Raport+-+system+typograficzny" alt="Raport o stanie Gminy Tczew, system typograficzny" loading="lazy">
+            <figcaption class="car-meta"><div><h4>Raport o stanie Gminy Tczew 2025</h4><p>System typograficzny</p></div><code>04</code></figcaption>
+          </figure>
+        </div>
+        <button class="car-btn car-prev" type="button" aria-label="Poprzedni slajd">←</button>
+        <button class="car-btn car-next" type="button" aria-label="Następny slajd">→</button>
+        <div class="car-dots" role="tablist" aria-label="Wybór slajdu"></div>
+      </div>
+
+      <div class="tools reveal">
+        <h5>Użyte narzędzia</h5>
+        <div class="pills">
+          <span class="pill">Adobe InDesign</span>
+          <span class="pill">Adobe Illustrator</span>
+          <span class="pill">Adobe Photoshop</span>
+        </div>
       </div>
     </div>
 
@@ -675,7 +761,7 @@
   <div class="vframe wide" id="vframe"></div>
 </div>
 
-<!-- Lightbox / galeria: Branding & Streetwear + DTP -->
+<!-- Lightbox / galeria: Branding & Streetwear -->
 <div class="zoom single" id="zoom" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Podgląd projektu">
   <button class="zoom-btn zoom-close" id="zoomClose" aria-label="Zamknij">✕</button>
   <button class="zoom-btn zoom-nav zoom-prev" id="zoomPrev" aria-label="Poprzednie zdjęcie">←</button>
@@ -717,7 +803,7 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => {
     const p = el.parentElement;
-    if (p.classList.contains('bento') || p.classList.contains('reels') || p.classList.contains('mini-grid') || p.classList.contains('bento-side')) {
+    if (p.classList.contains('bento') || p.classList.contains('reels') || p.classList.contains('mini-grid') || p.classList.contains('bento-side') || p.classList.contains('shirts')) {
       el.style.transitionDelay = ([...p.children].indexOf(el) * 120) + 'ms';
     }
     if (p.classList.contains('gallery')) {
@@ -839,7 +925,7 @@
     }, { threshold: 0.2 }).observe(card);
   })();
 
-  // Lightbox + galeria: Branding & Streetwear + DTP
+  // Lightbox + galeria: Branding & Streetwear
   (() => {
     const zoom = document.getElementById('zoom'), zImg = document.getElementById('zoomImg'),
           zCap = document.getElementById('zoomCap'), zCount = document.getElementById('zoomCount'),
@@ -1015,6 +1101,75 @@
   })();
 
   document.getElementById('rok').textContent = new Date().getFullYear();
+</script>
+
+<!-- Karuzela: Skład DTP / Raporty (autoodtwarzanie + strzałki + kropki + swipe) -->
+<script>
+(function () {
+  var car = document.getElementById('carousel');
+  if (!car) return;
+  var track = car.querySelector('.car-track');
+  var slides = car.querySelectorAll('.car-slide');
+  var dotsBox = car.querySelector('.car-dots');
+  var INTERVAL = 3500;                 // czas między slajdami w ms (3500 = 3,5 s)
+  var n = slides.length, i = 0, timer = null, hovered = false, inView = false;
+  var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var dots = [];
+  for (var k = 0; k < n; k++) {
+    (function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Slajd ' + (k + 1));
+      b.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(b);
+      dots.push(b);
+    })(k);
+  }
+
+  function go(to) {
+    i = (to + n) % n;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === i);
+    restart();
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  function restart() {
+    stop();
+    if (noMotion || hovered || !inView || document.hidden || n < 2) return;
+    timer = setInterval(function () { go(i + 1); }, INTERVAL);
+  }
+
+  car.querySelector('.car-prev').addEventListener('click', function () { go(i - 1); });
+  car.querySelector('.car-next').addEventListener('click', function () { go(i + 1); });
+  car.addEventListener('mouseenter', function () { hovered = true; stop(); });
+  car.addEventListener('mouseleave', function () { hovered = false; restart(); });
+  car.addEventListener('focusin', function () { hovered = true; stop(); });
+  car.addEventListener('focusout', function () { hovered = false; restart(); });
+  document.addEventListener('visibilitychange', restart);
+
+  // Strzałki na klawiaturze (tylko gdy fokus jest w karuzeli)
+  car.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(i - 1);
+    if (e.key === 'ArrowRight') go(i + 1);
+  });
+
+  // Przesunięcie palcem
+  var sx = 0;
+  car.addEventListener('touchstart', function (e) { sx = e.changedTouches[0].clientX; }, { passive: true });
+  car.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Autoodtwarzanie tylko, gdy karuzela jest widoczna na ekranie
+  new IntersectionObserver(function (entries) {
+    inView = entries[0].isIntersecting;
+    restart();
+  }, { threshold: 0.3 }).observe(car);
+
+  go(0);
+})();
 </script>
 </body>
 </html>
